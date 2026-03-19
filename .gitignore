@@ -1,0 +1,21 @@
+# Electron
+node_modules/
+dist/
+*.log
+*.exe
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+temp_ico.js
+append_css*.js
+PRD.md

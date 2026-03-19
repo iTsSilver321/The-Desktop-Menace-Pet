@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Menace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for footprints — drawn as actual pixels so they ALWAYS render -->
+  <canvas id="footprint-canvas"></canvas>
+
+  <!-- Effects layer: signs, reactions, etc. -->
+  <div id="effects"></div>
+
+  <div id="pet">
+    <div class="mood-indicator" id="mood-indicator">😐</div>
+    <div class="hunger-bar" id="hunger-bar">
+      <div class="hunger-fill" id="hunger-fill"></div>
+    </div>
+    <div id="pet-sprite"></div>
+  </div>
+
+  <!-- macOS Style Floating Menu -->
+  <div id="ui-layer">
+    <div id="menu-toggle">⚙️ The Menace</div>
+    <div id="stats-menu" class="hidden">
+      <div class="stats-header">
+        <div class="stats-avatar-bg"><img src="./assets/pet.png" class="stats-avatar" /></div>
+        <div class="stats-title">The Menace</div>
+      </div>
+      
+      <div class="stats-body">
+        <div class="stat-row">
+          <span>Mood</span>
+          <div class="stat-bar"><div id="stat-mood-fill"></div></div>
+        </div>
+        <div class="stat-row">
+          <span>Hunger</span>
+          <div class="stat-bar"><div id="stat-hunger-fill"></div></div>
+        </div>
+      </div>
+      
+      <div class="stats-actions">
+        <button id="btn-drop-food">🍞 Drop Breadcrumb</button>
+        <button id="btn-water-gun">🔫 Disciplinary Water Gun</button>
+        <button id="btn-settings">Settings</button>
+        <button id="btn-nap">Take a Nap</button>
+        <button id="btn-quit" class="danger">Quit</button>
+      </div>
+    </div>
+    
+    <!-- Menace Alert Toast Container -->
+    <div id="menace-alert-container"></div>
+    
+    <!-- Settings Overlay Modal -->
+    <div id="settings-overlay" class="hidden">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h3>⚙️ Menace Settings</h3>
+          <button id="btn-close-settings" class="icon-btn">✖</button>
+        </div>
+        
+        <div class="settings-body">
+          <div class="setting-row">
+            <label for="toggle-sound">Sound Effects</label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          
+          <div class="setting-row vertical">
+            <label for="range-frequency">Menace Frequency Multiplier (<span id="freq-val">1.0</span>x)</label>
+            <input type="range" id="range-frequency" min="0" max="3" step="0.1" value="1">
+            <small>Set to 0 to completely disable spontaneous menace actions.</small>
+          </div>
+
+          <hr class="settings-divider">
+          <h4>Enabled Behaviors</h4>
+          
+          <div class="settings-grid">
+            <label class="checkbox-container"><input type="checkbox" id="chk-cursorHeist" checked> Cursor Heist</label>
+            <label class="checkbox-container"><input type="checkbox" id="chk-windowNudge" checked> Window Nudge</label>
+            <label class="checkbox-container"><input type="checkbox" id="chk-muddyWalk" checked> Muddy Walk</label>
+            <label class="checkbox-container"><input type="checkbox" id="chk-theDistraction" checked> The Distraction</label>
+            <label class="checkbox-container"><input type="checkbox" id="chk-clipboardThief" checked> Clipboard Thief</label>
+            <label class="checkbox-container"><input type="checkbox" id="chk-keyboardHijack" checked> Keyboard Hijack</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
